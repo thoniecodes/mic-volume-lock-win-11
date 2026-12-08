@@ -1,0 +1,12 @@
+# Runtime configuration & local artifacts
+config.ini
+*.exe
+*.zip
+*.pdb
+
+# IDE / OS files
+.vs/
+bin/
+obj/
+Thumbs.db
+.DS_Store
