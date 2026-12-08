@@ -5,7 +5,7 @@
 <h1 align="center">Mic Volume Lock</h1>
 
 <p align="center">
-  <strong>Stop Windows apps &amp; WebRTC from auto-lowering your microphone volume.</strong>
+  Stop Windows apps and WebRTC from automatically lowering your microphone volume.
 </p>
 
 <p align="center">
@@ -20,62 +20,62 @@
 
 ## Why This Exists
 
-Even after unchecking **"Allow applications to take exclusive control of this device"** in Windows Sound Settings, apps built on **Chromium / Electron / WebRTC** (Chrome, Edge, Discord, Zoom, Google Meet, Gemini, Antigravity, etc.) can still adjust your Windows microphone gain slider through **Automatic Gain Control (AGC)** using the shared-mode Core Audio API.
+Even when you uncheck **"Allow applications to take exclusive control of this device"** in Windows Sound Settings, apps built on Chromium, Electron, or WebRTC (such as Chrome, Edge, Discord, Zoom, Google Meet, Gemini, and Antigravity) can still lower your Windows microphone gain through Automatic Gain Control (AGC) over the shared Core Audio API.
 
-Windows 10/11 has no built-in toggle to lock your microphone volume slider. **Mic Volume Lock** solves this with a tiny, event-driven System Tray utility that instantly restores your chosen microphone volume the millisecond any app tries to change it.
+Windows 10 and 11 do not include a built-in option to lock the microphone volume slider. Mic Volume Lock runs quietly in your system tray and restores your chosen volume the moment any app tries to change it.
 
 ## Features
 
-- **Instant Event-Driven Lock** — Hooks directly into Windows Core Audio (`IAudioEndpointVolumeCallback`). Near-0% CPU usage and ~10–15 MB RAM.
-- **Hardware Mute Friendly** — Locks only the input **volume level (gain)**; your physical mic mute button still works normally.
-- **USB Hot-Plug Resilient** — Automatically re-attaches if you unplug/replug your USB microphone or switch the default input device.
-- **Pause Anytime** — Double-click or right-click the tray icon to pause locking whenever *you* want to adjust the slider in Windows Settings.
-- **Optional Windows Startup** — One-click toggle to launch automatically with Windows.
-- **Zero External Dependencies** — Built with native Windows `.NET Framework 4.x` (`csc.exe`). No installers, no background services, no telemetry.
+- **Event-driven locking:** Hooks directly into Windows Core Audio (`IAudioEndpointVolumeCallback`). It uses close to 0% CPU and around 10 to 15 MB of RAM.
+- **Hardware mute friendly:** Locks only the input volume level (gain). Your physical mute button continues to work normally.
+- **USB hot-plug support:** Automatically re-attaches if you unplug and reconnect your USB microphone, or if you switch your default input device.
+- **Easy pause:** Double-click or right-click the tray icon to pause the lock whenever you want to adjust the slider manually in Windows Settings.
+- **Optional Windows startup:** Toggle auto-start on login directly from the tray menu.
+- **No external dependencies:** Compiled with the built-in Windows `.NET Framework 4.x` compiler (`csc.exe`). No installer, no background service, and no telemetry.
 
 ## Tray Icon States
 
 | Icon | State | Description |
 | :---: | :--- | :--- |
-| <img src="assets/icon-locked.svg" width="28" height="28" alt="Locked" /> | **Locked (Active)** | Microphone volume is actively locked at your target percentage. |
-| <img src="assets/icon-paused.svg" width="28" height="28" alt="Paused" /> | **Paused** | Lock is paused so you can freely adjust the slider in Windows Settings. |
+| <img src="assets/icon-locked.svg" width="28" height="28" alt="Locked" /> | **Locked (Active)** | Your microphone volume is locked at the target percentage. |
+| <img src="assets/icon-paused.svg" width="28" height="28" alt="Paused" /> | **Paused** | Locking is paused so you can adjust the slider in Windows Settings. |
 
 ---
 
 ## Quick Start
 
-1. Download **`MicVolumeLock.exe`** from the [Releases](https://github.com/thoniecodes/mic-volume-lock-win-11/releases) page (or [build it yourself](#build-from-source)).
-2. Place it in a permanent folder (for example: `D:\Tools\MicVolumeLock`).
-3. Double-click **`MicVolumeLock.exe`**.
-   > **Note (Windows SmartScreen):** Because this is an unsigned open-source binary, Windows may display *"Windows protected your PC"*. Click **More info** → **Run anyway**, or compile directly from source using `build.ps1`.
-4. Look for the green microphone icon <img src="assets/icon-locked.svg" width="16" height="16" alt="Locked" /> in your **System Tray** (bottom-right of the taskbar).
+1. Download **`MicVolumeLock.exe`** from the [Releases](https://github.com/thoniecodes/mic-volume-lock-win-11/releases) page, or [build it from source](#build-from-source).
+2. Move it to a permanent folder, such as `D:\Tools\MicVolumeLock`.
+3. Double-click **`MicVolumeLock.exe`** to run it.
+   > **Note on Windows SmartScreen:** Because this executable is not signed with a paid certificate, Windows may show *"Windows protected your PC"*. Click **More info**, then **Run anyway**, or compile the binary yourself using `build.ps1`.
+4. Look for the green microphone icon <img src="assets/icon-locked.svg" width="16" height="16" alt="Locked" /> in your **System Tray** at the bottom-right corner of the taskbar.
 
 ### System Tray Icon Not Showing? (Windows 11)
 
-By default, Windows 11 hides new tray icons inside the overflow arrow (`^`) on the taskbar. To keep the <img src="assets/icon-locked.svg" width="16" height="16" alt="Locked" /> **MicVolumeLock** icon always visible:
+Windows 11 hides new tray icons inside the overflow arrow (`^`) by default. To keep the <img src="assets/icon-locked.svg" width="16" height="16" alt="Locked" /> **MicVolumeLock** icon visible on the taskbar:
 
-1. Open **Start (Windows)** → search and open **Settings**.
-2. Go to **Personalization** → **Taskbar**.
+1. Open **Start (Windows)**, search for **Settings**, and open it.
+2. Go to **Personalization** > **Taskbar**.
 3. Expand **Other system tray icons**.
-4. Find **`MicVolumeLock.exe`** (with the green microphone icon <img src="assets/icon-locked.svg" width="16" height="16" alt="Locked" />) and toggle it **On**.
+4. Find **`MicVolumeLock.exe`** (with the green microphone icon <img src="assets/icon-locked.svg" width="16" height="16" alt="Locked" />) and switch it **On**.
 
 ---
 
 ## Controls (Right-Click Menu)
 
-- **Jeda Kunci / Aktifkan Kunci** *(or double-click the tray icon)* — Pause or resume volume locking.
-- **Kunci di Volume Windows Saat Ini** — Reads your current Windows microphone volume and locks it immediately.
-- **Atur Target Volume** — Choose a preset (`100%`, `95%`, `90%`, ..., `50%`) or enter a **Custom (%)** value.
-- **Jalankan saat Windows Startup** — Adds/removes the app in `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`.
-- **Keluar** — Cleanly releases all audio hooks and exits.
+- **Jeda Kunci / Aktifkan Kunci** (or double-click the tray icon): Pause or resume volume locking.
+- **Kunci di Volume Windows Saat Ini:** Read the current Windows microphone volume and lock it immediately.
+- **Atur Target Volume:** Pick a preset (`100%`, `95%`, `90%`, down to `50%`) or enter a **Custom (%)** value. The active value is marked with a checkmark.
+- **Jalankan saat Windows Startup:** Add or remove the app from `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`.
+- **Keluar:** Release all audio hooks cleanly and exit.
 
-Your last target volume and lock state are saved locally in `config.ini` next to the executable.
+Your target volume and lock state are saved locally in `config.ini` next to the executable.
 
 ---
 
 ## Build from Source
 
-No Visual Studio or .NET SDK installation is required — Windows already includes the `.NET Framework 4.x` C# compiler (`csc.exe`).
+You do not need Visual Studio or the .NET SDK. Windows already includes the `.NET Framework 4.x` C# compiler (`csc.exe`).
 
 ```powershell
 git clone https://github.com/thoniecodes/mic-volume-lock-win-11.git
@@ -83,7 +83,7 @@ cd mic-volume-lock-win-11
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-You can also test default microphone detection from the terminal:
+You can verify default microphone detection from the terminal:
 
 ```powershell
 .\MicVolumeLock.exe --test
@@ -91,22 +91,22 @@ You can also test default microphone detection from the terminal:
 
 ---
 
-## How It Works & Privacy
+## How It Works and Privacy
 
 - Uses Windows Core Audio COM interfaces (`IMMDeviceEnumerator`, `IMMDevice`, `IAudioEndpointVolume`, and `IAudioEndpointVolumeCallback`).
-- When another application modifies the microphone volume, `OnNotify` fires immediately and dispatches a volume restore off the WASAPI notification thread (avoiding COM reentrancy deadlocks).
-- All unmanaged COM references (`Marshal.ReleaseComObject`) and Win32 GDI icon handles (`DestroyIcon`) are explicitly cleaned up to prevent memory or handle leaks.
-- **100% Offline:** Zero network requests, zero analytics, zero third-party libraries.
+- When another app changes the microphone volume, `OnNotify` triggers immediately and dispatches the volume restore off the WASAPI notification thread to avoid COM deadlocks.
+- All unmanaged COM objects (`Marshal.ReleaseComObject`) and Win32 GDI icon handles (`DestroyIcon`) are explicitly released to avoid memory or handle leaks.
+- Runs 100% offline with zero network calls, zero analytics, and zero third-party libraries.
 
 ---
 
 ## FAQ
 
-**Q: I moved `MicVolumeLock.exe` to another folder after enabling Startup. What should I do?**  
-A: Launch `MicVolumeLock.exe` from the new location, then **uncheck and re-check** *"Jalankan saat Windows Startup"* in the tray menu so the Registry path updates automatically.
+**I moved `MicVolumeLock.exe` to another folder after enabling Startup. What should I do?**  
+Open `MicVolumeLock.exe` from the new location, then uncheck and re-check *"Jalankan saat Windows Startup"* in the tray menu. That updates the Registry entry to the new path.
 
-**Q: Does it lock a specific microphone brand?**  
-A: No. It automatically locks whichever microphone is set as your Windows **Default Input Device**, and seamlessly follows if you switch devices.
+**Does this only work for a specific microphone brand?**  
+No. It locks whichever microphone is set as your Windows **Default Input Device**, and follows automatically if you switch devices.
 
 ---
 
