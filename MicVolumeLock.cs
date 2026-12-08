@@ -719,7 +719,15 @@ namespace MicVolumeLock
             {
                 if (!createdNew)
                 {
-                    MessageBox.Show("Mic Volume Lock sudah berjalan di System Tray (pojok kanan bawah taskbar).", "Mic Volume Lock", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(
+                        "Mic Volume Lock sudah berjalan di System Tray (pojok kanan bawah taskbar).\n\n" +
+                        "Jika ikon mikrofon hijau belum terlihat:\n" +
+                        "1. Klik panah (^) di pojok kanan bawah taskbar, atau\n" +
+                        "2. Agar selalu tampil di Windows 11:\n" +
+                        "   Windows > Settings > Personalization > Taskbar > Other system tray icons > aktifkan (ON) MicVolumeLock.exe.",
+                        "Mic Volume Lock",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
                     return;
                 }
 
